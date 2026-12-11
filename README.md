@@ -3,7 +3,10 @@
 **Hardware:** Apple MacBook8,1 (12-inch Early 2015, model A1534)
 **Codec:** Cirrus Logic CS4208 (SSID `0x106b6400`)
 **Kernel:** 6.17.0-14-generic (Ubuntu)
-**Status:** Work in progress — kernel crashes observed during testing. Not yet confirmed working.
+**Status (December 2026):** Not working, and not being worked on since March 2026. The speakers are still silent.
+
+> **Please don't install the pre-built module.** The kernel crashed the only time the current version was tested,
+> and nobody has found out why yet. The notes below are here for anyone who wants to carry on.
 
 ---
 
