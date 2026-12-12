@@ -1,12 +1,17 @@
-# MacBook8,1 Linux Internal Speaker Fix
+# MacBook8,1 Linux Internal Speakers: unfinished research notes
+
+> **Looking for working speakers? Try
+> [thomas-shirley/macbook8.1-speaker-driver](https://github.com/thomas-shirley/macbook8.1-speaker-driver).**
+> It's a separate project for this same MacBook, and its README reports the internal speakers working on
+> kernel 6.17. We haven't tested it ourselves.
+
+**The code in this repo does not work.** The speakers stayed silent with the first two versions, and the kernel
+crashed the only time the third was tested. Please don't build or install it. Work stopped in March 2026, the
+pre-built module has been removed, and the repo is archived. The notes are kept in case they help someone.
 
 **Hardware:** Apple MacBook8,1 (12-inch Early 2015, model A1534)
 **Codec:** Cirrus Logic CS4208 (SSID `0x106b6400`)
 **Kernel:** 6.17.0-14-generic (Ubuntu)
-**Status (December 2026):** Not working, and not being worked on since March 2026. The speakers are still silent.
-
-> **Please don't install the pre-built module.** The kernel crashed the only time the current version was tested,
-> and nobody has found out why yet. The notes below are here for anyone who wants to carry on.
 
 ---
 
@@ -168,7 +173,6 @@ gets a real DMA stream assigned. Result: no sound.
 ```
 kernel-patch/
   cs420x.c                    Patched kernel source (authoritative)
-  snd-hda-codec-cs420x.ko     Pre-built module (kernel 6.17.0-14-generic)
   cs4208-macbook8-1.patch     Patch description file
 notes/
   investigation-log.md        Full chronological investigation notes
@@ -216,10 +220,12 @@ make -f Makefile.oot
 
 ## Installing the Module
 
+**Kept for reference only: this version crashed the kernel when tested.**
+
 ```bash
 KVER=$(uname -r)
 KMOD="/lib/modules/${KVER}/kernel/sound/hda/codecs/cirrus/snd-hda-codec-cs420x.ko.zst"
-KO="/path/to/repo/kernel-patch/snd-hda-codec-cs420x.ko"
+KO="/tmp/linux-source-6.17.0/sound/hda/codecs/cirrus/snd-hda-codec-cs420x.ko"
 
 sudo cp "$KMOD" "${KMOD}.bak"
 sudo zstd -f "$KO" -o "$KMOD"
